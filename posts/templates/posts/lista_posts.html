@@ -1,0 +1,20 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Posts{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <h1>Publicaciones</h1>
+    <p class="nota">Por ahora los posts son de ejemplo y vienen desde la view. Más adelante van a salir de la base de datos.</p>
+
+    {% for post in posts %}
+    <article class="post">
+        <h2>{{ post.titulo }}</h2>
+        <p class="post__meta">{{ post.autor }} · {{ post.fecha }}</p>
+        <p>{{ post.resumen }}</p>
+    </article>
+    {% empty %}
+    <p>Todavía no hay publicaciones.</p>
+    {% endfor %}
+</section>
+{% endblock %}

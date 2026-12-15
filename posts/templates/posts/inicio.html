@@ -1,0 +1,38 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Bienvenido al Blog Django</h1>
+    <p class="hero__bajada">
+        Un espacio para compartir lo que voy aprendiendo sobre desarrollo web,
+        Python e inteligencia artificial aplicada.
+    </p>
+    <a class="boton" href="{% url 'posts:lista_posts' %}">Ver publicaciones</a>
+</section>
+
+<section class="tarjetas">
+    <article class="tarjeta">
+        <h2>Sobre el proyecto</h2>
+        <p>
+            Este blog empezó como un programa de consola en Python, con POO y
+            persistencia en JSON. Ahora da el salto a la web con Django.
+        </p>
+    </article>
+    <article class="tarjeta">
+        <h2>Qué vas a encontrar</h2>
+        <p>
+            Publicaciones sobre desarrollo, automatizaciones y herramientas de IA,
+            con ejemplos prácticos sacados de proyectos reales.
+        </p>
+    </article>
+    <article class="tarjeta">
+        <h2>Próximos pasos</h2>
+        <p>
+            En las próximas etapas el blog va a sumar modelos, base de datos y
+            formularios para crear y editar posts.
+        </p>
+    </article>
+</section>
+{% endblock %}

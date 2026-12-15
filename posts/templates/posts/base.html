@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Blog Django{% endblock %} | Blog Django</title>
+    <link rel="stylesheet" href="{% static 'posts/css/estilos.css' %}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor encabezado__interior">
+            <a class="logo" href="{% url 'posts:inicio' %}">Blog<span>Django</span></a>
+            <nav class="menu">
+                <a href="{% url 'posts:inicio' %}" class="{% if request.resolver_match.url_name == 'inicio' %}activo{% endif %}">Inicio</a>
+                <a href="{% url 'posts:lista_posts' %}" class="{% if request.resolver_match.url_name == 'lista_posts' %}activo{% endif %}">Posts</a>
+                <a href="{% url 'posts:acerca' %}" class="{% if request.resolver_match.url_name == 'acerca' %}activo{% endif %}">Acerca de</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor contenido">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            Blog Django · Proyecto de la Diplomatura en IA de Coderhouse · Emir Jussepp
+        </div>
+    </footer>
+</body>
+</html>
