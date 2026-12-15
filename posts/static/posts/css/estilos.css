@@ -185,3 +185,49 @@ p {
     text-align: center;
     padding-block: 1.2rem;
 }
+
+/* ===== Posts desde la base de datos ===== */
+.ultimos {
+    margin-top: 2.5rem;
+}
+
+.ultimos h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.15rem;
+}
+
+.ultimos h3 a {
+    color: var(--color-texto);
+    text-decoration: none;
+}
+
+.ultimos h3 a:hover {
+    color: var(--color-primario);
+}
+
+.post__contenido p:last-child {
+    margin-bottom: 0;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.etiqueta--publicado {
+    background: #d8f3e7;
+    color: var(--color-primario-oscuro);
+}
+
+.etiqueta--borrador {
+    background: #fdf1d6;
+    color: #8a5a00;
+}
+
+.etiqueta--archivado {
+    background: #e4e7eb;
+    color: #52606d;
+}

@@ -28,11 +28,24 @@
         </p>
     </article>
     <article class="tarjeta">
-        <h2>Próximos pasos</h2>
+        <h2>Cómo funciona</h2>
         <p>
-            En las próximas etapas el blog va a sumar modelos, base de datos y
-            formularios para crear y editar posts.
+            Las publicaciones viven en una base de datos SQLite y se gestionan
+            desde el panel de administración de Django.
         </p>
     </article>
+</section>
+
+<section class="ultimos">
+    <h2>Últimos posts</h2>
+    {% for post in ultimos_posts %}
+    <article class="post">
+        <h3><a href="{% url 'posts:lista_posts' %}">{{ post.titulo }}</a></h3>
+        <p class="post__meta">{{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y" }}</p>
+        <p>{{ post.contenido|truncatewords:30 }}</p>
+    </article>
+    {% empty %}
+    <p class="nota">Todavía no hay posts publicados.</p>
+    {% endfor %}
 </section>
 {% endblock %}

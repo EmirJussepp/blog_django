@@ -5,16 +5,19 @@
 {% block content %}
 <section class="seccion">
     <h1>Publicaciones</h1>
-    <p class="nota">Por ahora los posts son de ejemplo y vienen desde la view. Más adelante van a salir de la base de datos.</p>
+    <p class="nota">Posts publicados, cargados desde el panel de administración de Django.</p>
 
     {% for post in posts %}
     <article class="post">
         <h2>{{ post.titulo }}</h2>
-        <p class="post__meta">{{ post.autor }} · {{ post.fecha }}</p>
-        <p>{{ post.resumen }}</p>
+        <p class="post__meta">
+            {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y H:i" }} ·
+            <span class="etiqueta etiqueta--{{ post.estado }}">{{ post.get_estado_display }}</span>
+        </p>
+        <div class="post__contenido">{{ post.contenido|linebreaks }}</div>
     </article>
     {% empty %}
-    <p>Todavía no hay publicaciones.</p>
+    <p>Todavía no hay publicaciones. Cargá posts desde <a href="/admin/">el panel de administración</a>.</p>
     {% endfor %}
 </section>
 {% endblock %}
