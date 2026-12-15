@@ -12,6 +12,8 @@ Este repositorio tiene la estructura inicial de un proyecto Django para construi
 
 Todavía no incluye modelos, vistas ni templates; se van a sumar en las próximas etapas.
 
+Es la evolución web de la versión de consola del blog (Python, POO y JSON): [blog_consola](https://github.com/EmirJussepp/blog_consola).
+
 ## Requisitos
 
 - Python 3.12 o superior
