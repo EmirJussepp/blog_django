@@ -30,8 +30,8 @@
     <article class="tarjeta">
         <h2>Cómo funciona</h2>
         <p>
-            Las publicaciones viven en una base de datos SQLite y se gestionan
-            desde el panel de administración de Django.
+            Las publicaciones viven en una base de datos SQLite y se pueden
+            crear, editar y eliminar (con imagen) desde el propio sitio.
         </p>
     </article>
 </section>
@@ -40,7 +40,7 @@
     <h2>Últimos posts</h2>
     {% for post in ultimos_posts %}
     <article class="post">
-        <h3><a href="{% url 'posts:lista_posts' %}">{{ post.titulo }}</a></h3>
+        <h3><a href="{% url 'posts:detalle_post' post.pk %}">{{ post.titulo }}</a></h3>
         <p class="post__meta">{{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y" }}</p>
         <p>{{ post.contenido|truncatewords:30 }}</p>
     </article>

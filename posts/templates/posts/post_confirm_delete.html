@@ -1,0 +1,23 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Eliminar post{% endblock %}
+
+{% block content %}
+<section class="seccion confirmar">
+    <h1>Eliminar post</h1>
+    <p>¿Seguro que querés eliminar <strong>"{{ post.titulo }}"</strong>?</p>
+    {% if post.imagen %}
+    <img class="confirmar__imagen" src="{{ post.imagen.url }}" alt="Imagen de {{ post.titulo }}">
+    <p class="nota">También se va a borrar su imagen.</p>
+    {% endif %}
+    <p class="nota">Esta acción no se puede deshacer.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="acciones acciones--formulario">
+            <button type="submit" class="boton boton--peligro">Sí, eliminar</button>
+            <a href="{% url 'posts:detalle_post' post.pk %}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

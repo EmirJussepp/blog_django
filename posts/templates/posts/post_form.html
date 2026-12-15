@@ -1,0 +1,43 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{{ titulo_pagina }}{% endblock %}
+
+{% block content %}
+<section class="seccion formulario">
+    <h1>{{ titulo_pagina }}</h1>
+
+    {% if post and post.imagen %}
+    <div class="formulario__imagen-actual">
+        <p class="nota">Imagen actual:</p>
+        <img src="{{ post.imagen.url }}" alt="Imagen actual de {{ post.titulo }}">
+    </div>
+    {% endif %}
+
+    {# enctype="multipart/form-data" es necesario para que la imagen llegue al servidor #}
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="errores">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for campo in form %}
+        <div class="campo{% if campo.errors %} campo--error{% endif %}">
+            <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+            {{ campo }}
+            {% if campo.help_text %}<small class="nota">{{ campo.help_text }}</small>{% endif %}
+            {% for error in campo.errors %}<small class="campo__error">{{ error }}</small>{% endfor %}
+        </div>
+        {% endfor %}
+
+        <div class="acciones acciones--formulario">
+            <button type="submit" class="boton">{{ texto_boton }}</button>
+            {% if post %}
+            <a href="{% url 'posts:detalle_post' post.pk %}">Cancelar</a>
+            {% else %}
+            <a href="{% url 'posts:lista_posts' %}">Cancelar</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}

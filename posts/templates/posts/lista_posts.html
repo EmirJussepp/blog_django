@@ -4,20 +4,41 @@
 
 {% block content %}
 <section class="seccion">
-    <h1>Publicaciones</h1>
-    <p class="nota">Posts publicados, cargados desde el panel de administración de Django.</p>
+    <div class="seccion__cabecera">
+        <h1>Publicaciones</h1>
+        <a class="boton" href="{% url 'posts:crear_post' %}">+ Nuevo post</a>
+    </div>
+
+    <nav class="filtros" aria-label="Filtrar por estado">
+        <a href="{% url 'posts:lista_posts' %}" class="{% if not estado_actual %}activo{% endif %}">Todos</a>
+        {% for clave, nombre in estados %}
+        <a href="?estado={{ clave }}" class="{% if estado_actual == clave %}activo{% endif %}">{{ nombre }}</a>
+        {% endfor %}
+    </nav>
 
     {% for post in posts %}
-    <article class="post">
-        <h2>{{ post.titulo }}</h2>
-        <p class="post__meta">
-            {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y H:i" }} ·
-            <span class="etiqueta etiqueta--{{ post.estado }}">{{ post.get_estado_display }}</span>
-        </p>
-        <div class="post__contenido">{{ post.contenido|linebreaks }}</div>
+    <article class="post post--lista">
+        {% if post.imagen %}
+        <a href="{% url 'posts:detalle_post' post.pk %}" class="post__miniatura">
+            <img src="{{ post.imagen.url }}" alt="Imagen de {{ post.titulo }}">
+        </a>
+        {% endif %}
+        <div class="post__cuerpo">
+            <h2><a href="{% url 'posts:detalle_post' post.pk %}">{{ post.titulo }}</a></h2>
+            <p class="post__meta">
+                {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y H:i" }} ·
+                <span class="etiqueta etiqueta--{{ post.estado }}">{{ post.get_estado_display }}</span>
+            </p>
+            <p>{{ post.contenido|truncatewords:35 }}</p>
+            <div class="acciones">
+                <a href="{% url 'posts:detalle_post' post.pk %}">Ver</a>
+                <a href="{% url 'posts:editar_post' post.pk %}">Editar</a>
+                <a href="{% url 'posts:eliminar_post' post.pk %}" class="acciones__peligro">Eliminar</a>
+            </div>
+        </div>
     </article>
     {% empty %}
-    <p>Todavía no hay publicaciones. Cargá posts desde <a href="/admin/">el panel de administración</a>.</p>
+    <p>No hay publicaciones{% if estado_actual %} con ese estado{% endif %}. <a href="{% url 'posts:crear_post' %}">Creá la primera</a>.</p>
     {% endfor %}
 </section>
 {% endblock %}

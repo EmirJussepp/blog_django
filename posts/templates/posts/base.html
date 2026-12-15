@@ -15,11 +15,20 @@
                 <a href="{% url 'posts:inicio' %}" class="{% if request.resolver_match.url_name == 'inicio' %}activo{% endif %}">Inicio</a>
                 <a href="{% url 'posts:lista_posts' %}" class="{% if request.resolver_match.url_name == 'lista_posts' %}activo{% endif %}">Posts</a>
                 <a href="{% url 'posts:acerca' %}" class="{% if request.resolver_match.url_name == 'acerca' %}activo{% endif %}">Acerca de</a>
+                <a href="{% url 'posts:crear_post' %}" class="menu__accion{% if request.resolver_match.url_name == 'crear_post' %} activo{% endif %}">+ Nuevo post</a>
             </nav>
         </div>
     </header>
 
     <main class="contenedor contenido">
+        {% if messages %}
+        <div class="mensajes">
+            {% for message in messages %}
+            <p class="mensaje mensaje--{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
         {% block content %}
         {% endblock %}
     </main>

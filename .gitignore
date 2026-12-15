@@ -20,3 +20,9 @@ Thumbs.db
 
 # Credenciales locales del superusuario (no subir)
 superusuario_local.txt
+
+# Imágenes subidas por usuarios (se conserva la carpeta)
+media/*
+!media/posts/
+media/posts/*
+!media/posts/.gitkeep
